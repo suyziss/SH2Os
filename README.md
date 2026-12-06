@@ -5,11 +5,22 @@ Personal portfolio website for [@suyziss](https://github.com/suyziss).
 🌐 **Live site:** https://suyziss.github.io/SH2Os/
 
 ## Features
-- Responsive dark portfolio layout
+- Responsive portfolio with automatic, light and dark theme modes
 - Russian / English language switch
-- Live GitHub profile stats
-- Featured repositories loaded from the GitHub public API
-- No build tools or dependencies required
+- Search across featured projects
+- Live GitHub profile and repository statistics
+- Back-to-top control and reduced-motion support
+- GitHub API request timeout and safe text rendering
+- Content Security Policy, Referrer Policy and restrictive Permissions Policy
+- `security.txt`, sitemap, robots.txt and custom 404 page
+- No framework, build step, or third-party JavaScript dependencies
+
+## Security model and limitations
+This is a static GitHub Pages site. It does not accept user accounts, passwords, uploads, payments, or arbitrary user input on a server. The frontend uses a restrictive Content Security Policy and escapes GitHub API values before inserting them into the page.
+
+GitHub Pages does not let this repository configure arbitrary HTTP response headers. The CSP is therefore delivered as a meta policy; directives that browsers only accept as HTTP headers (for example, `frame-ancestors`, HSTS, and some cross-origin isolation headers) cannot be enforced here. GitHub's platform-level edge protection is outside this repository's control. A static page cannot independently stop volumetric DDoS attacks. For stronger edge protection and configurable response headers, place a supported CDN/WAF in front of the domain or host the site on infrastructure that permits header configuration.
+
+The site makes read-only requests to the public GitHub API. Unauthenticated API rate limits still apply.
 
 ## Deploy with GitHub Pages
 1. Open **Settings → Pages** in this repository.
@@ -18,7 +29,7 @@ Personal portfolio website for [@suyziss](https://github.com/suyziss).
 4. Save and wait for GitHub Pages to publish the site.
 
 ## Run locally
-Open `index.html` in any modern browser. For a local HTTP server:
+Open `index.html` in a browser, or run:
 ```bash
 python -m http.server 8000
 ```
