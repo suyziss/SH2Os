@@ -1,0 +1,4 @@
+Contact: https://github.com/suyziss/SH2Os/issues
+Preferred-Languages: ru, en
+Policy: https://github.com/suyziss/SH2Os
+Expires: 2027-12-06T00:00:00.000Z
