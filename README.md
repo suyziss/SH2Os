@@ -36,3 +36,21 @@ python -m http.server 8000
 Then open http://localhost:8000.
 
 Made with HTML, CSS and JavaScript.
+
+
+## Security and reliability
+
+- **CodeQL:** JavaScript/TypeScript security analysis on pushes, pull requests, and a weekly schedule.
+- **Dependabot:** weekly updates for GitHub Actions dependencies.
+- **Uptime check:** scheduled check every 15 minutes for the GitHub Pages homepage and `app.js`. Failed checks appear in the repository's Actions runs; configure GitHub notification preferences to receive alerts.
+- **Browser protections:** Content Security Policy, Referrer Policy, and Permissions Policy are configured in the page markup.
+
+### Cloudflare
+
+The current production address is the shared `suyziss.github.io` hostname. Cloudflare WAF, proxy-based DDoS filtering, edge rate limiting, and response-header Transform Rules require a custom domain routed through Cloudflare. Repository files cannot enable those account-level features.
+
+See [cloudflare/SETUP.md](cloudflare/SETUP.md) for the setup sequence and conservative starting rules. Do not add Cloudflare API tokens to this repository.
+
+### Scope
+
+The uptime workflow is a basic availability check, not an external SLA monitor. GitHub Pages does not let this repository set arbitrary HTTP response headers. The Cloudflare instructions are a manual deployment guide; WAF and edge rules are not active until configured in the Cloudflare dashboard.
