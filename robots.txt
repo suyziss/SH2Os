@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://suyziss.github.io/SH2Os/sitemap.xml
