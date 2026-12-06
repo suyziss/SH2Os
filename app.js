@@ -18,16 +18,4 @@ function renderProjects(repos){const grid=document.getElementById("projectsGrid"
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function load(){try{const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),9000);let u,rs;try{[u,rs]=await Promise.all([fetch("https://api.github.com/users/suyziss",{signal:controller.signal,headers:{Accept:"application/vnd.github+json"}}),fetch("https://api.github.com/users/suyziss/repos?per_page=100&sort=updated",{signal:controller.signal,headers:{Accept:"application/vnd.github+json"}})])}finally{clearTimeout(timeout)}if(!u.ok||!rs.ok)throw Error("API");const user=await u.json(),repos=await rs.json();window.repos=repos.filter(r=>!r.fork);document.getElementById("repoCount").textContent=user.public_repos;document.getElementById("followers").textContent=user.followers;document.getElementById("following").textContent=user.following;document.getElementById("stars").textContent=window.repos.reduce((n,r)=>n+r.stargazers_count,0);renderProjects(window.repos)}catch(e){document.getElementById("projectsGrid").innerHTML='<div class="loading">Не удалось загрузить данные GitHub. Проверьте подключение к интернету.</div>';}}
 
-// Follow the operating system's light/dark appearance automatically.
-const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
-function syncSystemTheme(){
-  const dark=systemTheme.matches;
-  document.documentElement.dataset.theme=dark?"dark":"light";
-  const themeMeta=document.querySelector('meta[name="theme-color"]');
-  if(themeMeta)themeMeta.setAttribute("content",dark?"#111318":"#f8f7ff");
-}
-syncSystemTheme();
-if(systemTheme.addEventListener)systemTheme.addEventListener("change",syncSystemTheme);
-else systemTheme.addListener(syncSystemTheme);
-
 document.getElementById("year").textContent=new Date().getFullYear();load();
