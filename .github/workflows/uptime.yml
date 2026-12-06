@@ -1,0 +1,51 @@
+name: Website Uptime
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-uptime
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check production website
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check homepage
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://suyziss.github.io/SH2Os/"
+          BODY="$(mktemp)"
+          trap 'rm -f "$BODY"' EXIT
+
+          STATUS="$(curl --silent --show-error --location \
+            --connect-timeout 10 --max-time 30 \
+            --output "$BODY" --write-out "%{http_code}" "$URL")"
+
+          if [[ "$STATUS" != "200" ]]; then
+            echo "Homepage returned HTTP $STATUS"
+            exit 1
+          fi
+
+          if ! grep -qi "SH2Os" "$BODY"; then
+            echo "Expected site marker was not found in the homepage"
+            exit 1
+          fi
+
+          echo "Homepage is reachable (HTTP $STATUS)."
+
+      - name: Check application JavaScript
+        run: |
+          curl --fail --silent --show-error --location \
+            --connect-timeout 10 --max-time 30 \
+            "https://suyziss.github.io/SH2Os/app.js" \
+            --output /dev/null
+          echo "app.js is reachable."
