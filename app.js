@@ -4,7 +4,7 @@ en:{navProjects:"Projects",navAbout:"About",navContact:"Contact",eyebrow:"Indepe
 let themeMode="system";
 const themeBtn=document.getElementById("themeBtn");
 const themeQuery=window.matchMedia("(prefers-color-scheme: dark)");
-function applyTheme(){const dark=themeMode==="dark"||(themeMode==="system"&&themeQuery.matches);document.documentElement.dataset.theme=dark?"dark":"light";document.querySelector('meta[name="theme-color"]').content=dark?"#111318":"#f8f7ff";themeBtn.textContent=themeMode==="system"?"◐":dark?"☾":"☀";themeBtn.setAttribute("aria-label",themeMode==="system"?"Theme: system":dark?"Theme: dark":"Theme: light")}
+function applyTheme(){const dark=themeMode==="dark"||(themeMode==="system"&&themeQuery.matches);document.documentElement.dataset.theme=dark?"dark":"light";document.querySelector('meta[name="theme-color"]').content=dark?"#101016":"#f7f5fc";themeBtn.textContent=themeMode==="system"?"◐":dark?"☾":"☀";themeBtn.setAttribute("aria-label",themeMode==="system"?"Theme: system":dark?"Theme: dark":"Theme: light");themeBtn.title=themeMode==="system"?"Theme: system":dark?"Theme: dark":"Theme: light"}
 themeBtn.addEventListener("click",()=>{themeMode=themeMode==="system"?"dark":themeMode==="dark"?"light":"system";applyTheme()});
 if(themeQuery.addEventListener)themeQuery.addEventListener("change",()=>{if(themeMode==="system")applyTheme()});
 applyTheme();
