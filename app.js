@@ -157,8 +157,7 @@ const symbol=["✳",
 return '<a class="project" href="'+escapeHtml(r.html_url)+'" target="_blank" rel="noreferrer"><div class="projecttop"><span class="projecticon">'+symbol+'</span><span class="repo">'+escapeHtml(r.name)+'</span></div><h3>'+escapeHtml(r.name)+'</h3><p>'+escapeHtml(desc||"")+'</p><div class="projectfoot"><span class="langtag">'+escapeHtml(r.language||"Project")+'</span><span>★ '+Number(r.stargazers_count||0)+' &nbsp;⑂ '+Number(r.forks_count||0)+'</span><span class="arrow">↗</span></div></a>'}
 ).join("")}
 function escapeHtml(s){
-return String(s).replace(REGEX_MARKER,
-c=>({
+return String(s).replace(/[&<>"']/g,c=>({
 "&":"&amp;",
 "<":"&lt;",
 ">":"&gt;",
